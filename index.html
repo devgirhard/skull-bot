@@ -1,0 +1,164 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+  :root { --skull: #8b5cf6; --skull-light: #a78bfa; --skull-dark: #4c1d95; --neon: #c4b5fd; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body, .root { background: #0a0a0f; color: #e2e8f0; font-family: 'Segoe UI', sans-serif; }
+  .root { min-height: 100vh; background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0a0a0f 100%); }
+
+  .hero { text-align: center; padding: 3rem 1rem 2rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse at center, rgba(139,92,246,0.12) 0%, transparent 60%); pointer-events: none; }
+  .skull-icon { font-size: 72px; display: block; margin-bottom: 1rem; filter: drop-shadow(0 0 20px rgba(196,181,253,0.6)); animation: pulse 2.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{ transform: scale(1); filter: drop-shadow(0 0 20px rgba(196,181,253,0.6)); } 50%{ transform: scale(1.06); filter: drop-shadow(0 0 32px rgba(196,181,253,0.9)); } }
+  .hero-title { font-family: 'Orbitron', monospace; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: #fff; letter-spacing: 0.08em; }
+  .hero-title span { color: var(--skull-light); }
+  .hero-sub { color: #a78bfa; font-size: 0.95rem; margin-top: 0.5rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .badge-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+  .badge { background: rgba(139,92,246,0.15); border: 1px solid rgba(167,139,250,0.35); border-radius: 20px; padding: 6px 16px; font-size: 12px; color: var(--neon); letter-spacing: 0.05em; }
+
+  .section { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+  .section-title { font-family: 'Orbitron', monospace; font-size: 1.1rem; color: var(--skull-light); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(167,139,250,0.4), transparent); }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .menu-card { background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.25); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; transition: all 0.2s; }
+  .menu-card:hover { background: rgba(139,92,246,0.18); border-color: rgba(167,139,250,0.5); transform: translateY(-2px); }
+  .menu-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--skull-light); flex-shrink: 0; box-shadow: 0 0 8px var(--skull-light); }
+  .menu-cmd { font-family: monospace; font-size: 12px; color: #c4b5fd; font-weight: 600; }
+  .menu-label { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .plan { background: rgba(15,10,30,0.8); border: 1px solid rgba(139,92,246,0.3); border-radius: 14px; padding: 1.5rem; text-align: center; position: relative; transition: all 0.25s; }
+  .plan:hover { transform: translateY(-4px); border-color: rgba(196,181,253,0.6); box-shadow: 0 8px 30px rgba(139,92,246,0.2); }
+  .plan.featured { border-color: var(--skull-light); }
+  .plan-tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--skull); color: #fff; font-size: 10px; font-weight: 700; padding: 4px 14px; border-radius: 20px; letter-spacing: 0.08em; white-space: nowrap; }
+  .plan-name { font-family: 'Orbitron', monospace; font-size: 1rem; color: #fff; font-weight: 700; margin-bottom: 0.5rem; }
+  .plan-price { font-size: 2.5rem; font-weight: 900; color: var(--neon); font-family: 'Orbitron', monospace; }
+  .plan-price small { font-size: 1rem; color: #94a3b8; font-family: sans-serif; font-weight: 400; }
+  .plan-desc { font-size: 12px; color: #7c6faa; margin-top: 0.5rem; }
+
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(139,92,246,0.4), transparent); margin: 2.5rem 0; }
+
+  .pix-box { background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.3); border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .pix-label { font-size: 12px; color: #7c6faa; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .pix-key { font-family: monospace; font-size: 1.1rem; color: var(--neon); font-weight: 600; }
+  .copy-btn { background: rgba(139,92,246,0.2); border: 1px solid rgba(139,92,246,0.5); border-radius: 8px; padding: 8px 16px; color: var(--neon); font-size: 12px; font-weight: 600; cursor: pointer; letter-spacing: 0.05em; transition: all 0.2s; }
+  .copy-btn:hover { background: rgba(139,92,246,0.35); }
+
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .contact-card { background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.25); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: 6px; }
+  .contact-icon { font-size: 24px; }
+  .contact-title { font-size: 12px; color: #7c6faa; text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-val { color: #e2e8f0; font-size: 0.95rem; font-weight: 500; }
+  .wpp-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(37,211,102,0.12); border: 1px solid rgba(37,211,102,0.35); border-radius: 10px; padding: 10px 18px; color: #4ade80; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s; }
+  .wpp-btn:hover { background: rgba(37,211,102,0.22); }
+  .test-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.4); border-radius: 10px; padding: 10px 18px; color: var(--neon); font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s; }
+  .test-btn:hover { background: rgba(139,92,246,0.28); }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1rem; }
+
+  .footer { text-align: center; padding: 2rem 1rem 3rem; }
+  .footer-skull { font-size: 28px; opacity: 0.4; }
+  .footer-text { font-size: 12px; color: #4a3a6e; margin-top: 0.5rem; letter-spacing: 0.05em; }
+  .ornament { text-align: center; color: rgba(139,92,246,0.5); font-size: 11px; letter-spacing: 0.1em; margin-bottom: 2rem; }
+</style>
+
+<div class="root">
+
+  <div class="hero">
+    <span class="skull-icon">💀</span>
+    <h1 class="hero-title">SKULL <span>BOT</span></h1>
+    <p class="hero-sub">⋆ Bot para WhatsApp ⋆ by Marcus Dev ⋆</p>
+    <div class="badge-row">
+      <span class="badge">Prefixo: .</span>
+      <span class="badge">Usuário: Môrcus Dev</span>
+      <span class="badge">Suporte Garantido</span>
+      <span class="badge">Aluguel Disponível</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="ornament">┈⊰ ❁ MENU PRINCIPAL ❁ ⊱┈</div>
+    <div class="section-title">Funcionalidades</div>
+    <div class="menu-grid">
+      <div class="menu-card"><div class="menu-dot"></div><div><div class="menu-cmd">.menuia</div><div class="menu-label">Inteligências IAs</div></div></div>
+      <div class="menu-card"><div class="menu-dot"></div><div><div class="menu-cmd">.menudown</div><div class="menu-label">Downloads</div></div></div>
+      <div class="menu-card"><div class="menu-dot"></div><div><div class="menu-cmd">.menulogos</div><div class="menu-label">Logos</div></div></div>
+      <div class="menu-card"><div class="menu-dot"></div><div><div class="menu-cmd">.menuadm</div><div class="menu-label">Administração</div></div></div>
+      <div class="menu-card"><div class="menu-dot"></div><div><div class="menu-cmd">.menubn</div><div class="menu-label">Brincadeiras</div></div></div>
+      <div class="menu-card"><div class="menu-dot"></div><div><div class="menu-cmd">.menudono</div><div class="menu-label">Dono</div></div></div>
+      <div class="menu-card"><div class="menu-dot"></div><div><div class="menu-cmd">.menumemb</div><div class="menu-label">Membros</div></div></div>
+      <div class="menu-card"><div class="menu-dot"></div><div><div class="menu-cmd">.ferramentas</div><div class="menu-label">Ferramentas</div></div></div>
+      <div class="menu-card"><div class="menu-dot"></div><div><div class="menu-cmd">.menufig</div><div class="menu-label">Figurinhas</div></div></div>
+      <div class="menu-card"><div class="menu-dot"></div><div><div class="menu-cmd">.alteradores</div><div class="menu-label">Alteradores</div></div></div>
+      <div class="menu-card"><div class="menu-dot"></div><div><div class="menu-cmd">.menurpg</div><div class="menu-label">RPG</div></div></div>
+      <div class="menu-card"><div class="menu-dot"></div><div><div class="menu-cmd">.menuvip</div><div class="menu-label">VIP</div></div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">Planos de Aluguel</div>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name">Semanal</div>
+        <div class="plan-price">R$15<small>/semana</small></div>
+        <div class="plan-desc">Acesso completo por 7 dias</div>
+      </div>
+      <div class="plan featured">
+        <div class="plan-tag">✦ MELHOR VALOR</div>
+        <div class="plan-name">Mensal</div>
+        <div class="plan-price">R$35<small>/mês</small></div>
+        <div class="plan-desc">Acesso completo por 30 dias</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Pagamento via Pix</div>
+    <div class="pix-box">
+      <div>
+        <div class="pix-label">Chave Pix (CPF)</div>
+        <div class="pix-key">70847191133</div>
+      </div>
+      <button class="copy-btn" onclick="
+        navigator.clipboard.writeText('70847191133').catch(()=>{});
+        this.textContent='✔ Copiado!';
+        setTimeout(()=>this.textContent='Copiar chave',2000);
+      ">Copiar chave</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">Contato & Teste</div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="contact-icon">👤</span>
+        <div class="contact-title">Desenvolvedor</div>
+        <div class="contact-val">Marcus Dev</div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">📱</span>
+        <div class="contact-title">WhatsApp</div>
+        <div class="contact-val">+55 62 98158-1788</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="wpp-btn" href="https://wa.me/5562981581788" target="_blank">
+        <span>💬</span> Falar com o dono
+      </a>
+      <a class="test-btn" href="https://chat.whatsapp.com/LTQlwulIa1jHYjj85zAFiN" target="_blank">
+        <span>💀</span> Testar o bot
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-skull">💀</div>
+    <div class="footer-text">SKULL BOT © Marcus Dev ┊ Atendimento rápido e suporte garantido</div>
+    <div class="footer-text" style="margin-top:6px;">╰─┈┈◜❁◞┈┈─╯</div>
+  </div>
+
+</div>
